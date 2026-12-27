@@ -18,6 +18,10 @@ Then run **Preferences: Color Theme** from the Command Palette and pick **Uling*
 
 Copy `manifest.json` and `obsidian/theme.css` to `.obsidian/themes/Uling/` in your vault. Then open **Settings → Appearance** and pick **Uling** under **Themes**. It follows the vault's light or dark mode, and your own accent color still works.
 
+### Windows Terminal
+
+Copy `windows-terminal/uling.json` to `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Uling\` and restart Windows Terminal. Then open **Settings → Defaults → Appearance** and pick **Uling** or **Uling Light** as the color scheme.
+
 ### Websites
 
 Copy what you need from `web/`:
@@ -85,10 +89,12 @@ Copy what you need from `web/`:
 - `src/icons.js`: recolors the Material Icon Theme and builds the file icon theme.
 - `src/obsidian.js`: maps Obsidian's CSS variables to the palette and builds the theme.
 - `src/shiki.js`: the Shiki theme used by the preview and the syntax checks.
+- `src/windows-terminal.js`: builds the Windows Terminal color schemes from the VS Code terminal colors.
 - `src/web.js`: builds the CSS variables, Shiki theme and Giscus themes for websites.
 - `src/color.js`: color conversion and contrast.
 - `vscode/`: the VS Code extension. Its `themes` and `icons` folders are generated.
 - `web/`: the generated website files.
+- `windows-terminal/`: the generated Windows Terminal color schemes.
 - `obsidian/`: the generated Obsidian theme. Obsidian needs its `manifest.json` in the root folder.
 
 ## Development
@@ -100,7 +106,7 @@ npm install
 npm run build
 ```
 
-This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes, file icons, Obsidian theme, website files and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
+This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes, file icons, Obsidian theme, website files, Windows Terminal schemes and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
 
 ## License
 
