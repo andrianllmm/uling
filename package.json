@@ -17,7 +17,7 @@
     "build": "node scripts/check.js && node scripts/build.js",
     "check": "node scripts/check.js",
     "format": "prettier --write .",
-    "package": "npm run -s build && cd ports/vscode && vsce package --no-dependencies --allow-missing-repository --out ../../dist/uling.vsix"
+    "package": "npm run -s build && cd ports/vscode && vsce package --no-dependencies --out ../../dist/uling.vsix"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.1",

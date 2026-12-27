@@ -6,6 +6,10 @@
   "publisher": "andrianllmm",
   "author": "Andrian Lloyd Maagma",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andrianllmm/uling.git"
+  },
   "icon": "icon.png",
   "engines": {
     "vscode": "^1.80.0"
