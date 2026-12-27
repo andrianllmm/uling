@@ -12,7 +12,7 @@ npm run package
 code --install-extension dist/uling.vsix
 ```
 
-Then run **Preferences: Color Theme** from the Command Palette and pick **Uling** or **Uling Light**.
+Then run **Preferences: Color Theme** from the Command Palette and pick **Uling** or **Uling Light**. For matching file icons, run **Preferences: File Icon Theme** and pick **Uling Icons**.
 
 ## Design
 
@@ -70,9 +70,10 @@ Then run **Preferences: Color Theme** from the Command Palette and pick **Uling*
 - `src/syntax.js`: maps TextMate scopes and semantic tokens to syntax roles.
 - `src/workbench.js`: maps VS Code interface colors to the palette.
 - `src/vscode.js`: builds the VS Code themes.
+- `src/icons.js`: recolors the Material Icon Theme and builds the file icon theme.
 - `src/shiki.js`: Uling as a Shiki theme based on CSS variables.
 - `src/color.js`: color conversion and contrast.
-- `vscode/`: the VS Code extension. Its `themes` folder is generated.
+- `vscode/`: the VS Code extension. Its `themes` and `icons` folders are generated.
 
 ## Development
 
@@ -83,8 +84,8 @@ npm install
 npm run build
 ```
 
-This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
+This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes, file icons and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). File icons are adapted from the [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), also MIT.
