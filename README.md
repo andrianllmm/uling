@@ -1,0 +1,75 @@
+# Uling
+
+Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog for charcoal.
+
+## Design
+
+- **Black and warm.** Pure black, warm grays, and pale colors drawn from plants, clay and stone.
+- **Color with purpose.** Variables stay in the text color and punctuation is dimmed, so functions, strings and types stand out.
+- **Readable.** Text and accents have at least 4.5:1 contrast on the main backgrounds. Only `faint`, used for punctuation and line numbers, goes lower.
+- **Consistent across languages.** Every standard token scope in the grammars bundled with [Shiki](https://shiki.style) has a role.
+
+## Colors
+
+<!-- colors:start -->
+
+| Color      | Dark      | Light     |
+| ---------- | --------- | --------- |
+| bg         | `#000000` | `#fcfcfa` |
+| surface    | `#0f0e0c` | `#f6f4f1` |
+| raised     | `#191715` | `#eeede9` |
+| line       | `#1c1f19` | `#dfe4da` |
+| selection  | `#2f3926` | `#c5d3b8` |
+| border     | `#2b2826` | `#e1dfdb` |
+| faint      | `#6f6b67` | `#83807b` |
+| comment    | `#948e86` | `#68625b` |
+| muted      | `#a8a49e` | `#5e5a55` |
+| text       | `#e4e1da` | `#1d1a17` |
+| sage       | `#a7c193` | `#506a34` |
+| eucalyptus | `#83b09e` | `#25685b` |
+| rose       | `#d8969d` | `#9b4851` |
+| clay       | `#ddb08e` | `#93532d` |
+| ochre      | `#dcc58f` | `#7b6115` |
+| slate      | `#8aaabd` | `#3d667e` |
+| mauve      | `#b8a1c3` | `#775079` |
+| red        | `#e66e68` | `#ba2b28` |
+
+<!-- colors:end -->
+
+## Syntax
+
+| Color      | Used for                                       |
+| ---------- | ---------------------------------------------- |
+| text       | Variables, parameters                          |
+| faint      | Punctuation, operators                         |
+| comment    | Comments, quotes                               |
+| eucalyptus | Keywords, tags                                 |
+| rose       | Declarations, modifiers                        |
+| sage       | Functions, headings, added lines               |
+| clay       | Strings                                        |
+| ochre      | Properties, attributes, changed lines          |
+| mauve      | Numbers, constants, regex, escapes, decorators |
+| slate      | Types, classes, namespaces, links              |
+| red        | Errors, removed lines                          |
+
+## Structure
+
+- `palette.json`: every color, as OKLCH `[lightness, chroma, hue]`, and the role each one plays.
+- `src/syntax.js`: maps TextMate scopes and semantic tokens to syntax roles.
+- `src/shiki.js`: Uling as a Shiki theme based on CSS variables.
+- `src/color.js`: color conversion and contrast.
+
+## Development
+
+Requires Node.js 24 or later.
+
+```sh
+npm install
+npm run build
+```
+
+This checks contrast, color separation and syntax coverage, writes `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
+
+## License
+
+[MIT](LICENSE)
