@@ -1,0 +1,27 @@
+{
+  "name": "uling-theme",
+  "version": "1.0.0",
+  "description": "Warm, quiet colors on charcoal-black.",
+  "keywords": [
+    "theme",
+    "color-scheme",
+    "palette",
+    "dark-theme",
+    "syntax-highlighting"
+  ],
+  "author": "Andrian Lloyd Maagma",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run -s check && node scripts/build.js",
+    "check": "node scripts/check-palette.js && node scripts/check-syntax.js",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "prettier": "^3.10.3",
+    "shiki": "^4.8.2"
+  }
+}
