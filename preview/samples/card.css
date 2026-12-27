@@ -1,0 +1,16 @@
+/* Borders carry structure; color stays rare. */
+.card {
+  --radius: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  transition: border-color 150ms ease-out;
+}
+
+.card:hover,
+.card[data-active="true"] {
+  border-color: #a7c193;
+}
+
+@media (min-width: 48rem) {
+  .card { padding: 1.5rem 2rem; }
+}

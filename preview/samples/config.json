@@ -1,0 +1,8 @@
+{
+  "name": "library",
+  "version": "2.4.0",
+  "private": true,
+  "limits": { "retries": 3, "ratio": 0.75 },
+  "tags": ["books", "search"],
+  "homepage": null
+}

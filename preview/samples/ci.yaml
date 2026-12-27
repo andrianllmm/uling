@@ -1,0 +1,16 @@
+# Runs on every push
+name: CI
+on:
+  push:
+    branches: [main, "release/*"]
+env:
+  NODE_VERSION: 24
+  CACHE: true
+jobs:
+  test: &defaults
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          npm ci
+          npm test

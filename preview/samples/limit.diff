@@ -1,0 +1,9 @@
+diff --git a/src/search.ts b/src/search.ts
+index 3f1c2aa..9d0e4b1 100644
+--- a/src/search.ts
++++ b/src/search.ts
+@@ -4,4 +4,4 @@ export function search(books, term) {
+   const matches = books.filter((b) => b.title.includes(term));
+-  return matches;
++  return matches.slice(0, limit);
+ }
