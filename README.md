@@ -14,10 +14,10 @@ Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog 
 | -------------------------------------------------- | --------------------------------------------------------- |
 | ![VS Code in Uling](assets/images/vscode-dark.png) | ![VS Code in Uling Light](assets/images/vscode-light.png) |
 
+Install [Uling](https://marketplace.visualstudio.com/items?itemName=andrianllmm.uling-theme) from the Marketplace, or run:
+
 ```sh
-npm install
-npm run package
-code --install-extension dist/uling.vsix
+code --install-extension andrianllmm.uling-theme
 ```
 
 Then run **Preferences: Color Theme** from the Command Palette and pick **Uling** or **Uling Light**. For matching file icons, run **Preferences: File Icon Theme** and pick **Uling Icons**.
@@ -116,6 +116,7 @@ This runs every check, then writes the ports, `dist/preview.html`, the website i
 
 - `npm run check` runs the checks alone. Add names to run only some, as in `npm run check vscode web`.
 - `node scripts/build.js obsidian` builds a single port without the checks.
+- `npm run package` builds the VS Code extension as `dist/uling.vsix`.
 - `npm run format` formats the code.
 
 To add a port, create a module in `src/ports/` that exports `files(palette)`, list it in `src/ports/index.js`, and add a check in `scripts/check/`.

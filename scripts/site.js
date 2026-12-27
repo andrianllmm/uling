@@ -15,12 +15,16 @@ const samples = [
   ["CSS", "card.css"],
 ];
 
-// Name, description and the README section with its install steps.
+// Name, description and where to install it.
 const ports = [
-  ["VS Code", "Dark and light themes, with matching file icons", "vs-code"],
-  ["Obsidian", "Follows your vault’s mode and accent color", "obsidian"],
-  ["Windows Terminal", "Dark and light color schemes", "windows-terminal"],
-  ["Websites", "CSS variables, and themes for Shiki and Giscus", "websites"],
+  [
+    "VS Code",
+    "Dark and light themes, with matching file icons",
+    "https://marketplace.visualstudio.com/items?itemName=andrianllmm.uling-theme",
+  ],
+  ["Obsidian", "Follows your vault’s mode and accent color", `${repo}#obsidian`],
+  ["Windows Terminal", "Dark and light color schemes", `${repo}#windows-terminal`],
+  ["Websites", "CSS variables, and themes for Shiki and Giscus", `${repo}#websites`],
 ];
 
 const read = (path, encoding) => readFileSync(new URL(`../${path}`, import.meta.url), encoding);
@@ -43,8 +47,8 @@ export async function createSite(palette) {
     `<button class="swatch" type="button"><svg viewBox="0 0 256 256" aria-hidden="true">` +
     `<path fill="var(--uling-${name})" d="M128 8 231.92 68V188L128 248 24.08 188V68Z" /></svg>${name}` +
     `<code class="dark-only">${dark[name]}</code><code class="light-only">${light[name]}</code></button>`;
-  const port = ([name, description, section]) =>
-    `<li><a href="${repo}#${section}"><b>${name}</b><span>${description}</span><span aria-hidden="true">→</span></a></li>`;
+  const port = ([name, description, href]) =>
+    `<li><a href="${href}"><b>${name}</b><span>${description}</span><span aria-hidden="true">→</span></a></li>`;
 
   const values = {
     URL: url,
