@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uling</title>
+<meta name="description" content="Warm, quiet colors on charcoal-black.">
+<style>
+@font-face { font-family: Geist; src: url(data:font/woff2;base64,{{SANS}}) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url(data:font/woff2;base64,{{MONO}}) format("woff2"); font-weight: 100 900; }
+:root { {{DARK}} {{ROLES}} }
+:root[data-mode="light"] { {{LIGHT}} }
+:root:not([data-mode="light"]) .light-only, :root[data-mode="light"] .dark-only { display: none !important; }
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: dark; scroll-padding-top: 8rem; }
+html[data-mode="light"] { color-scheme: light; }
+body { background: var(--bg); color: var(--text); font: 15px/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+code, pre, .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--border); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-block: 12px; }
+.bar h1 { font-size: 15px; font-weight: 600; margin-right: auto; }
+.btn { padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 13px; cursor: pointer; }
+.btn:hover { background: var(--raised); }
+.btn.primary { background: var(--ui-primary); border-color: transparent; color: var(--bg); font-weight: 500; }
+
+section { padding-block: 44px 0; }
+section:last-child { padding-bottom: 80px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+
+.codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+::selection, .selected { background: var(--selection); }
+.col { display: grid; gap: 16px; min-width: 0; }
+.pane { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg); min-width: 0; }
+.pane > header { padding: 8px 16px; border-bottom: 1px solid var(--border); color: var(--muted); font: 12px "Geist Mono", monospace; }
+.pane pre { background: none !important; padding: 14px 0; overflow-x: auto; font-size: 13px; line-height: 1.7; tab-size: 2; }
+.more { columns: 2; column-gap: 16px; }
+.more .pane { break-inside: avoid; margin-bottom: 16px; }
+.pane code { counter-reset: n; display: block; min-width: max-content; }
+.pane .line { padding: 0 16px 0 0; display: inline-block; min-width: 100%; }
+.pane .line::before { counter-increment: n; content: counter(n); display: inline-block; width: 44px; padding-right: 18px; text-align: right; color: var(--faint); opacity: .75; }
+.codes .col:first-child .pane:first-child .line:nth-child(13) { background: var(--line); }
+.codes .col:first-child .pane:first-child .line:nth-child(13)::before { color: var(--ui-primary); opacity: 1; }
+.term { padding: 14px 16px; font-size: 13px; line-height: 1.7; overflow-x: auto; white-space: pre; }
+
+.interface { border: 1px solid var(--border); border-radius: 10px; padding: 36px clamp(20px, 6vw, 72px) 44px; }
+.interface nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--muted); margin-bottom: 44px; }
+.interface nav b { color: var(--text); font-weight: 600; margin-right: auto; }
+.interface h3 { font-size: 30px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; margin-bottom: 12px; }
+.interface .lede { color: var(--muted); max-width: 56ch; margin-bottom: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-block: 36px; }
+.card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.card:hover { background: var(--surface); }
+.card strong { display: block; font-weight: 600; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.tag { font-size: 12px; padding: 1px 9px; border-radius: 99px; background: var(--raised); color: var(--muted); }
+.prose { max-width: 64ch; }
+.prose p + p { margin-top: 12px; }
+.prose a { color: var(--ui-link); text-underline-offset: 3px; }
+.prose code { background: var(--raised); padding: 1px 6px; border-radius: 5px; font-size: .88em; }
+.prose mark { background: color-mix(in oklab, var(--ochre) 24%, transparent); color: inherit; padding: 0 3px; border-radius: 3px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 28px; font-size: 14px; }
+.note { --c: var(--ui-info); border: 1px solid color-mix(in oklab, var(--c) 32%, transparent); background: color-mix(in oklab, var(--c) 9%, transparent); border-radius: 10px; padding: 10px 14px; }
+.note b { display: block; color: var(--c); font-weight: 500; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 16px 12px; }
+.swatches + .swatches { margin-top: 24px; }
+.swatch { border: 0; background: none; text-align: left; padding: 0; cursor: pointer; font-size: 13px; line-height: 1.5; }
+.swatch i { display: block; height: 60px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 7px; }
+.swatch span { display: block; color: var(--muted); font: 12px/1.5 "Geist Mono", monospace; }
+@media (max-width: 860px) { .codes { grid-template-columns: minmax(0, 1fr); } .more { columns: 1; } .bar { position: static; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <h1>Uling</h1>
+  <button class="btn" id="mode"><span class="dark-only">Light mode</span><span class="light-only">Dark mode</span></button>
+</div></div>
+
+<main class="wrap">
+<section>
+  <div class="head"><h2>Code</h2></div>
+  <div class="codes">
+    <div class="col">
+{{LEFT}}
+    </div>
+    <div class="col">
+{{RIGHT}}
+      <div class="pane"><header>terminal</header><div class="term mono"><span style="color:var(--slate)">~/library</span> <span style="color:var(--faint)">main</span> <span style="color:var(--mauve)">*</span>
+<span style="color:var(--sage)">❯</span> <span class="selected">git diff --stat</span>
+ src/search.ts | 6 <span style="color:var(--sage)">++++</span><span style="color:var(--red)">--</span>
+<span style="color:var(--sage)">❯</span> npm test
+<span style="color:var(--sage)">✓</span> finds a book by title <span style="color:var(--faint)">4 ms</span>
+<span style="color:var(--sage)">✓</span> ignores case <span style="color:var(--faint)">1 ms</span>
+<span style="color:var(--ochre)">!</span> skipped 1 test
+<span style="color:var(--red)">✗</span> limits results: expected 20, got 21
+<span style="color:var(--sage)">❯</span> <span style="background:var(--text)">&nbsp;</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>More languages</h2></div>
+  <div class="more">
+{{MORE}}
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>Interface</h2></div>
+  <div class="interface">
+    <h3>The reading room</h3>
+    <p class="lede">A small library that is open late. Borrow a book, find a quiet desk, and stay as long as you like.</p>
+    <div class="row"><button class="btn primary">Browse books</button><button class="btn">Opening hours</button></div>
+    <div class="cards">
+      <div class="card"><strong>Field notes</strong><p>Sketches and observations from the coast</p><div class="row"><span class="tag">Nature</span><span class="tag">Essays</span></div></div>
+      <div class="card"><strong>Slow cooking</strong><p>Recipes that mostly look after themselves</p><div class="row"><span class="tag">Food</span></div></div>
+      <div class="card"><strong>Night trains</strong><p>Twelve journeys that begin after dark</p><div class="row"><span class="tag">Travel</span><span class="tag">Stories</span></div></div>
+    </div>
+    <div class="prose">
+      <p>New members can <a href="#top">register online</a> or at the desk. Quote the code <code>READ-2041</code> to borrow <mark>up to five books</mark> at a time.</p>
+      <p style="color:var(--muted)">Returns are due after three weeks.</p>
+    </div>
+    <div class="notes">
+      <div class="note"><b>Info</b>The archive opens at noon.</div>
+      <div class="note" style="--c:var(--ui-success)"><b>Success</b>Your book is reserved.</div>
+      <div class="note" style="--c:var(--ui-warning)"><b>Warning</b>One loan is due tomorrow.</div>
+      <div class="note" style="--c:var(--ui-error)"><b>Error</b>That card has expired.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>Colors</h2><span id="status" role="status" style="color:var(--muted);font-size:13px">Select a color to copy its hex.</span></div>
+  <div class="swatches">
+{{NEUTRALS}}
+  </div>
+  <div class="swatches">
+{{ACCENTS}}
+  </div>
+</section>
+</main>
+
+<script>
+const root = document.documentElement;
+if (matchMedia("(prefers-color-scheme: light)").matches) root.dataset.mode = "light";
+document.getElementById("mode").addEventListener("click", () => {
+  root.dataset.mode = root.dataset.mode === "light" ? "dark" : "light";
+});
+for (const swatch of document.querySelectorAll(".swatch"))
+  swatch.addEventListener("click", async () => {
+    const hex = getComputedStyle(root).getPropertyValue(`--${swatch.dataset.color}`).trim();
+    const status = document.getElementById("status");
+    try {
+      await navigator.clipboard.writeText(hex);
+      status.textContent = `Copied ${hex}`;
+    } catch {
+      status.textContent = `${swatch.dataset.color}: ${hex}`;
+    }
+  });
+</script>
+</body>
+</html>
