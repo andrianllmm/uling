@@ -2,6 +2,12 @@
 
 Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog for charcoal.
 
+![VS Code in Uling](https://raw.githubusercontent.com/andrianllmm/uling/main/assets/images/vscode-dark.png)
+
+![VS Code in Uling Light](https://raw.githubusercontent.com/andrianllmm/uling/main/assets/images/vscode-light.png)
+
+![Uling Icons in dark and light](https://raw.githubusercontent.com/andrianllmm/uling/main/assets/images/icons.png)
+
 - **Two themes:** Uling and Uling Light.
 - **File icons:** Uling Icons, in the same colors, with dark and light versions.
 - **Complete:** covers the full VS Code interface, including the terminal, Git, diffs, notebooks and debugging.

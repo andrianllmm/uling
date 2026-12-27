@@ -1,10 +1,16 @@
 # Uling
 
+![Uling: warm, quiet colors on charcoal-black](assets/images/banner.png)
+
 Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog for charcoal.
 
 ## Install
 
 ### VS Code
+
+| Uling                                              | Uling Light                                               |
+| -------------------------------------------------- | --------------------------------------------------------- |
+| ![VS Code in Uling](assets/images/vscode-dark.png) | ![VS Code in Uling Light](assets/images/vscode-light.png) |
 
 ```sh
 npm install
@@ -14,7 +20,11 @@ code --install-extension dist/uling.vsix
 
 Then run **Preferences: Color Theme** from the Command Palette and pick **Uling** or **Uling Light**. For matching file icons, run **Preferences: File Icon Theme** and pick **Uling Icons**.
 
+![Uling Icons in dark and light](assets/images/icons.png)
+
 ### Obsidian
+
+![A note in Uling](assets/images/obsidian.png)
 
 Copy `manifest.json` and `ports/obsidian/theme.css` to `.obsidian/themes/Uling/` in your vault. Then open **Settings → Appearance** and pick **Uling** under **Themes**. It follows the vault's light or dark mode, and your own accent color still works.
 
