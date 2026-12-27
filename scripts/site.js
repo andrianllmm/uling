@@ -35,6 +35,7 @@ export async function createSite(palette) {
   const { neutrals, accents } = groupColors(palette);
   const [dark, light] = [hexColors(palette, "dark"), hexColors(palette, "light")];
   const theme = createShikiTheme(palette);
+  const web = webFiles(palette);
 
   const tab = ([language], i) =>
     `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${language}</button>`;
@@ -63,7 +64,10 @@ export async function createSite(palette) {
     "index.html": read("site/index.html", "utf8").replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]),
     "style.css": read("site/style.css"),
     "script.js": read("site/script.js"),
-    "uling.css": webFiles(palette)["uling.css"],
+    "uling.css": web["uling.css"],
+    // Giscus loads its theme from a public URL, so sites can use these directly.
+    "giscus-dark.css": web["giscus-dark.css"],
+    "giscus-light.css": web["giscus-light.css"],
     "logo.svg": read("assets/logo.svg"),
     "fonts/geist.woff2": font("geist"),
     "fonts/geist-mono.woff2": font("geist-mono"),

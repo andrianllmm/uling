@@ -40,7 +40,7 @@ Copy what you need from `ports/web/`:
 
 - `uling.css`: every color as a CSS variable, such as `--uling-sage`. It's light by default, and dark inside `.dark` or `[data-theme="dark"]`.
 - `shiki.json`: a [Shiki](https://shiki.style) theme for code blocks. It uses the variables in `uling.css`, so load both.
-- `giscus-dark.css` and `giscus-light.css`: themes for [Giscus](https://giscus.app) comments. Host them at a public URL and use it as the Giscus theme.
+- `giscus-dark.css` and `giscus-light.css`: themes for [Giscus](https://giscus.app) comments. Use `https://uling.andrianllmm.dev/giscus-dark.css` or `giscus-light.css` as the Giscus theme, or host your own copy.
 
 ## Design
 
