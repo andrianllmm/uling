@@ -41,26 +41,26 @@ Copy what you need from `ports/web/`:
 
 <!-- colors:start -->
 
-| Color      | Dark      | Light     |
-| ---------- | --------- | --------- |
-| bg         | `#000000` | `#fcfcfa` |
-| surface    | `#0f0e0c` | `#f6f4f1` |
-| raised     | `#191715` | `#eeede9` |
-| line       | `#1c1f19` | `#dfe4da` |
-| selection  | `#2f3926` | `#c5d3b8` |
-| border     | `#2b2826` | `#e1dfdb` |
-| faint      | `#6f6b67` | `#83807b` |
-| comment    | `#948e86` | `#68625b` |
-| muted      | `#a8a49e` | `#5e5a55` |
-| text       | `#e4e1da` | `#1d1a17` |
-| sage       | `#a7c193` | `#506a34` |
-| eucalyptus | `#83b09e` | `#25685b` |
-| rose       | `#d8969d` | `#9b4851` |
-| clay       | `#ddb08e` | `#93532d` |
-| ochre      | `#dcc58f` | `#7b6115` |
-| slate      | `#8aaabd` | `#3d667e` |
-| mauve      | `#b8a1c3` | `#775079` |
-| red        | `#e66e68` | `#ba2b28` |
+| Color      | Dark                                                             | Light                                                             |
+| ---------- | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
+| bg         | <img src="assets/colors/dark/bg.svg" alt="" /> `#000000`         | <img src="assets/colors/light/bg.svg" alt="" /> `#fcfcfa`         |
+| surface    | <img src="assets/colors/dark/surface.svg" alt="" /> `#0f0e0c`    | <img src="assets/colors/light/surface.svg" alt="" /> `#f6f4f1`    |
+| raised     | <img src="assets/colors/dark/raised.svg" alt="" /> `#191715`     | <img src="assets/colors/light/raised.svg" alt="" /> `#eeede9`     |
+| line       | <img src="assets/colors/dark/line.svg" alt="" /> `#1c1f19`       | <img src="assets/colors/light/line.svg" alt="" /> `#dfe4da`       |
+| selection  | <img src="assets/colors/dark/selection.svg" alt="" /> `#2f3926`  | <img src="assets/colors/light/selection.svg" alt="" /> `#c5d3b8`  |
+| border     | <img src="assets/colors/dark/border.svg" alt="" /> `#2b2826`     | <img src="assets/colors/light/border.svg" alt="" /> `#e1dfdb`     |
+| faint      | <img src="assets/colors/dark/faint.svg" alt="" /> `#6f6b67`      | <img src="assets/colors/light/faint.svg" alt="" /> `#83807b`      |
+| comment    | <img src="assets/colors/dark/comment.svg" alt="" /> `#948e86`    | <img src="assets/colors/light/comment.svg" alt="" /> `#68625b`    |
+| muted      | <img src="assets/colors/dark/muted.svg" alt="" /> `#a8a49e`      | <img src="assets/colors/light/muted.svg" alt="" /> `#5e5a55`      |
+| text       | <img src="assets/colors/dark/text.svg" alt="" /> `#e4e1da`       | <img src="assets/colors/light/text.svg" alt="" /> `#1d1a17`       |
+| sage       | <img src="assets/colors/dark/sage.svg" alt="" /> `#a7c193`       | <img src="assets/colors/light/sage.svg" alt="" /> `#506a34`       |
+| eucalyptus | <img src="assets/colors/dark/eucalyptus.svg" alt="" /> `#83b09e` | <img src="assets/colors/light/eucalyptus.svg" alt="" /> `#25685b` |
+| rose       | <img src="assets/colors/dark/rose.svg" alt="" /> `#d8969d`       | <img src="assets/colors/light/rose.svg" alt="" /> `#9b4851`       |
+| clay       | <img src="assets/colors/dark/clay.svg" alt="" /> `#ddb08e`       | <img src="assets/colors/light/clay.svg" alt="" /> `#93532d`       |
+| ochre      | <img src="assets/colors/dark/ochre.svg" alt="" /> `#dcc58f`      | <img src="assets/colors/light/ochre.svg" alt="" /> `#7b6115`      |
+| slate      | <img src="assets/colors/dark/slate.svg" alt="" /> `#8aaabd`      | <img src="assets/colors/light/slate.svg" alt="" /> `#3d667e`      |
+| mauve      | <img src="assets/colors/dark/mauve.svg" alt="" /> `#b8a1c3`      | <img src="assets/colors/light/mauve.svg" alt="" /> `#775079`      |
+| red        | <img src="assets/colors/dark/red.svg" alt="" /> `#e66e68`        | <img src="assets/colors/light/red.svg" alt="" /> `#ba2b28`        |
 
 <!-- colors:end -->
 

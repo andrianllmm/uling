@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ports } from "../src/ports/index.js";
 import { createPreview } from "./preview.js";
-import { updateReadme } from "./readme.js";
+import { createSwatches, updateReadme } from "./readme.js";
 
 const root = new URL("../", import.meta.url);
 const palette = JSON.parse(readFileSync(new URL("palette.json", root), "utf8"));
@@ -29,6 +29,7 @@ for (const name of names) {
 
 if (names.length === Object.keys(ports).length) {
   write("dist/preview.html", await createPreview(palette));
+  for (const [path, content] of Object.entries(createSwatches(palette))) write(path, content);
   write("README.md", updateReadme(readFileSync(new URL("README.md", root), "utf8"), palette));
-  console.log("Built dist/preview.html and the color table in README.md");
+  console.log("Built dist/preview.html and the colors in README.md");
 }
