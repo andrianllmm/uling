@@ -1,0 +1,91 @@
+/* Uling. Generated from palette.json. */
+main {
+  --color-prettylights-syntax-comment: #948e86;
+  --color-prettylights-syntax-constant: #b8a1c3;
+  --color-prettylights-syntax-entity: #a7c193;
+  --color-prettylights-syntax-keyword: #83b09e;
+  --color-prettylights-syntax-entity-tag: #83b09e;
+  --color-prettylights-syntax-markup-list: #83b09e;
+  --color-prettylights-syntax-string: #ddb08e;
+  --color-prettylights-syntax-string-regexp: #b8a1c3;
+  --color-prettylights-syntax-variable: #e4e1da;
+  --color-prettylights-syntax-storage-modifier-import: #e4e1da;
+  --color-prettylights-syntax-markup-italic: #e4e1da;
+  --color-prettylights-syntax-markup-bold: #e4e1da;
+  --color-prettylights-syntax-markup-heading: #a7c193;
+  --color-prettylights-syntax-constant-other-reference-link: #8aaabd;
+  --color-prettylights-syntax-brackethighlighter-angle: #6f6b67;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #6f6b67;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #e66e68;
+  --color-prettylights-syntax-invalid-illegal-bg: #e66e68;
+  --color-prettylights-syntax-carriage-return-bg: #e66e68;
+  --color-prettylights-syntax-invalid-illegal-text: #000000;
+  --color-prettylights-syntax-carriage-return-text: #000000;
+  --color-prettylights-syntax-markup-deleted-text: #e66e68;
+  --color-prettylights-syntax-markup-deleted-bg: #e66e6826;
+  --color-prettylights-syntax-markup-inserted-text: #a7c193;
+  --color-prettylights-syntax-markup-inserted-bg: #a7c19326;
+  --color-prettylights-syntax-markup-changed-text: #dcc58f;
+  --color-prettylights-syntax-markup-changed-bg: #dcc58f26;
+  --color-prettylights-syntax-markup-ignored-text: #a8a49e;
+  --color-prettylights-syntax-markup-ignored-bg: #191715;
+  --color-prettylights-syntax-meta-diff-range: #8aaabd;
+  --color-btn-text: #e4e1da;
+  --color-btn-bg: #191715;
+  --color-btn-border: #2b2826;
+  --color-btn-hover-bg: #2b2826;
+  --color-btn-hover-border: #2b2826;
+  --color-btn-active-bg: #2b2826;
+  --color-btn-active-border: #a7c193;
+  --color-btn-selected-bg: #1c1f19;
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-primer-shadow-inset: 0 0 transparent;
+  --color-btn-primary-shadow: 0 0 transparent;
+  --color-btn-primary-inset-shadow: 0 0 transparent;
+  --color-btn-primary-selected-shadow: 0 0 transparent;
+  --color-btn-primary-text: #000000;
+  --color-btn-primary-bg: #a7c193;
+  --color-btn-primary-border: #a7c193;
+  --color-btn-primary-selected-bg: #a7c193;
+  --color-btn-primary-hover-bg: #a7c193d9;
+  --color-btn-primary-hover-border: #a7c193d9;
+  --color-btn-primary-disabled-text: #a8a49e;
+  --color-btn-primary-disabled-bg: #1c1f19;
+  --color-btn-primary-disabled-border: #1c1f19;
+  --color-canvas-default: #000000;
+  --color-canvas-overlay: #000000;
+  --color-canvas-inset: #0f0e0c;
+  --color-canvas-subtle: #0f0e0c;
+  --color-segmented-control-bg: #0f0e0c;
+  --color-segmented-control-button-bg: #191715;
+  --color-action-list-item-default-hover-bg: #191715;
+  --color-social-reaction-bg-hover: #191715;
+  --color-social-reaction-bg-reacted-hover: #1c1f19;
+  --color-border-default: #2b2826;
+  --color-border-muted: #2b2826;
+  --color-segmented-control-button-selected-border: #2b2826;
+  --color-neutral-muted: #6f6b6740;
+  --color-fg-default: #e4e1da;
+  --color-fg-muted: #a8a49e;
+  --color-fg-subtle: #948e86;
+  --color-accent-fg: #a7c193;
+  --color-accent-emphasis: #a7c193;
+  --color-success-fg: #a7c193;
+  --color-accent-muted: #a7c19366;
+  --color-accent-subtle: #a7c1931a;
+  --color-attention-fg: #dcc58f;
+  --color-attention-muted: #dcc58f66;
+  --color-attention-subtle: #dcc58f26;
+  --color-danger-fg: #e66e68;
+  --color-danger-muted: #e66e6866;
+  --color-danger-subtle: #e66e681a;
+}
+
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg");
+}
+
+main .gsc-loading-image {
+  background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
+}
