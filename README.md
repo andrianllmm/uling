@@ -18,6 +18,14 @@ Then run **Preferences: Color Theme** from the Command Palette and pick **Uling*
 
 Copy `manifest.json` and `obsidian/theme.css` to `.obsidian/themes/Uling/` in your vault. Then open **Settings → Appearance** and pick **Uling** under **Themes**. It follows the vault's light or dark mode, and your own accent color still works.
 
+### Websites
+
+Copy what you need from `web/`:
+
+- `uling.css`: every color as a CSS variable, such as `--uling-sage`. It's light by default, and dark inside `.dark` or `[data-theme="dark"]`.
+- `shiki.json`: a [Shiki](https://shiki.style) theme for code blocks. It uses the variables in `uling.css`, so load both.
+- `giscus-dark.css` and `giscus-light.css`: themes for [Giscus](https://giscus.app) comments. Host them at a public URL and use it as the Giscus theme.
+
 ## Design
 
 - **Black and warm.** Pure black, warm grays, and pale colors drawn from plants, clay and stone.
@@ -76,9 +84,11 @@ Copy `manifest.json` and `obsidian/theme.css` to `.obsidian/themes/Uling/` in yo
 - `src/vscode.js`: builds the VS Code themes.
 - `src/icons.js`: recolors the Material Icon Theme and builds the file icon theme.
 - `src/obsidian.js`: maps Obsidian's CSS variables to the palette and builds the theme.
-- `src/shiki.js`: Uling as a Shiki theme based on CSS variables.
+- `src/shiki.js`: the Shiki theme used by the preview and the syntax checks.
+- `src/web.js`: builds the CSS variables, Shiki theme and Giscus themes for websites.
 - `src/color.js`: color conversion and contrast.
 - `vscode/`: the VS Code extension. Its `themes` and `icons` folders are generated.
+- `web/`: the generated website files.
 - `obsidian/`: the generated Obsidian theme. Obsidian needs its `manifest.json` in the root folder.
 
 ## Development
@@ -90,7 +100,7 @@ npm install
 npm run build
 ```
 
-This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes, file icons, Obsidian theme and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
+This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes, file icons, Obsidian theme, website files and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
 
 ## License
 
