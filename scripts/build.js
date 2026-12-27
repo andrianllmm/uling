@@ -1,12 +1,19 @@
-// Writes dist/preview.html and refreshes the color table in the README.
+// Writes the VS Code themes and dist/preview.html, and refreshes the color table in the README.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { codeToHtml } from "shiki";
 import { toHex } from "../src/color.js";
 import { colorReplacements, theme } from "../src/shiki.js";
+import { createTheme } from "../src/vscode.js";
 
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path, encoding = "utf8") => readFileSync(url(path), encoding);
 const palette = JSON.parse(read("palette.json"));
+for (const [mode, file] of [
+  ["dark", "uling.json"],
+  ["light", "uling-light.json"],
+])
+  writeFileSync(url(`vscode/themes/${file}`), JSON.stringify(createTheme(palette, mode), null, 2) + "\n");
+
 const names = Object.keys(palette.dark);
 const hex = Object.fromEntries(
   ["dark", "light"].map((mode) => [mode, Object.fromEntries(names.map((name) => [name, toHex(palette[mode][name])]))]),
@@ -73,4 +80,4 @@ writeFileSync(
   url("README.md"),
   read("README.md").replace(/(<!-- colors:start -->)[\s\S]*(<!-- colors:end -->)/, `$1\n\n${table}\n\n$2`),
 );
-console.log("Built dist/preview.html");
+console.log("Built vscode/themes and dist/preview.html");

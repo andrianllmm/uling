@@ -1,0 +1,37 @@
+{
+  "name": "uling-theme",
+  "displayName": "Uling",
+  "description": "Warm, quiet colors on charcoal-black.",
+  "version": "1.0.0",
+  "publisher": "andrianllmm",
+  "author": "Andrian Lloyd Maagma",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "black",
+    "warm"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Uling",
+        "uiTheme": "vs-dark",
+        "path": "./themes/uling.json"
+      },
+      {
+        "label": "Uling Light",
+        "uiTheme": "vs",
+        "path": "./themes/uling-light.json"
+      }
+    ]
+  }
+}
