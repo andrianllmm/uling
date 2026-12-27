@@ -2,6 +2,18 @@
 
 Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog for charcoal.
 
+## Install
+
+### VS Code
+
+```sh
+npm install
+npm run package
+code --install-extension dist/uling.vsix
+```
+
+Then run **Preferences: Color Theme** from the Command Palette and pick **Uling** or **Uling Light**.
+
 ## Design
 
 - **Black and warm.** Pure black, warm grays, and pale colors drawn from plants, clay and stone.
@@ -56,8 +68,11 @@ Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog 
 
 - `palette.json`: every color, as OKLCH `[lightness, chroma, hue]`, and the role each one plays.
 - `src/syntax.js`: maps TextMate scopes and semantic tokens to syntax roles.
+- `src/workbench.js`: maps VS Code interface colors to the palette.
+- `src/vscode.js`: builds the VS Code themes.
 - `src/shiki.js`: Uling as a Shiki theme based on CSS variables.
 - `src/color.js`: color conversion and contrast.
+- `vscode/`: the VS Code extension. Its `themes` folder is generated.
 
 ## Development
 
@@ -68,7 +83,7 @@ npm install
 npm run build
 ```
 
-This checks contrast, color separation and syntax coverage, writes `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
+This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
 
 ## License
 
