@@ -32,6 +32,13 @@
         "uiTheme": "vs",
         "path": "./themes/uling-light.json"
       }
+    ],
+    "iconThemes": [
+      {
+        "id": "uling-icons",
+        "label": "Uling Icons",
+        "path": "./icons/uling-icons.json"
+      }
     ]
   }
 }

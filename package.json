@@ -14,7 +14,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run -s check && node scripts/build.js",
+    "build": "npm run -s check && node scripts/build.js && node scripts/build-icons.js && node scripts/check-icons.js",
     "check": "node scripts/check-palette.js && node scripts/check-syntax.js && node scripts/check-vscode.js",
     "format": "prettier --write .",
     "package": "npm run -s build && cd vscode && vsce package --no-dependencies --allow-missing-repository --out ../dist/uling.vsix"
@@ -23,6 +23,7 @@
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.1",
     "@vscode/vsce": "^4.1.1",
+    "material-icon-theme": "^5.41.0",
     "prettier": "^3.10.3",
     "shiki": "^4.8.2"
   }
