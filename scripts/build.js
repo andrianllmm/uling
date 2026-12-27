@@ -1,10 +1,11 @@
-// Writes every port, the preview and the README's color table, or only the ports named: `node scripts/build.js obsidian`.
+// Writes every port, the preview, the website and the README's color table, or only the ports named: `node scripts/build.js obsidian`.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ports } from "../src/ports/index.js";
 import { createPreview } from "./preview.js";
 import { createSwatches, updateReadme } from "./readme.js";
+import { createSite } from "./site.js";
 
 const root = new URL("../", import.meta.url);
 const palette = JSON.parse(readFileSync(new URL("palette.json", root), "utf8"));
@@ -29,7 +30,8 @@ for (const name of names) {
 
 if (names.length === Object.keys(ports).length) {
   write("dist/preview.html", await createPreview(palette));
+  for (const [path, content] of Object.entries(await createSite(palette))) write(`dist/site/${path}`, content);
   for (const [path, content] of Object.entries(createSwatches(palette))) write(path, content);
   write("README.md", updateReadme(readFileSync(new URL("README.md", root), "utf8"), palette));
-  console.log("Built dist/preview.html and the colors in README.md");
+  console.log("Built dist/preview.html, dist/site and the colors in README.md");
 }

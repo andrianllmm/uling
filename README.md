@@ -4,6 +4,8 @@
 
 Warm, quiet colors on charcoal-black. Includes a light mode. _Uling_ is Tagalog for charcoal.
 
+[uling.andrianllmm.dev](https://uling.andrianllmm.dev)
+
 ## Install
 
 ### VS Code
@@ -98,6 +100,7 @@ Copy what you need from `ports/web/`:
 - `ports/`: the themes themselves, ready to install. Everything here is generated, except the VS Code extension's `package.json`, `README.md`, `LICENSE` and `icon.png`.
 - `scripts/`: the build, and a check for each port. `scripts/check/reference/` lists the settings each app supports.
 - `preview/`: the preview page and its code samples.
+- `site/`: the website.
 - `manifest.json`: for Obsidian, which needs it in the root folder.
 
 ## Development
@@ -109,7 +112,7 @@ npm install
 npm run build
 ```
 
-This runs every check, then writes the ports, `dist/preview.html` and the color table above.
+This runs every check, then writes the ports, `dist/preview.html`, the website in `dist/site/` and the color table above.
 
 - `npm run check` runs the checks alone. Add names to run only some, as in `npm run check vscode web`.
 - `node scripts/build.js obsidian` builds a single port without the checks.

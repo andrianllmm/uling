@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uling: a warm, quiet color theme</title>
+    <meta
+      name="description"
+      content="Warm, quiet colors on charcoal-black. A theme for VS Code, Obsidian, Windows Terminal and websites."
+    />
+    <link rel="canonical" href="{{URL}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uling" />
+    <meta property="og:description" content="Warm, quiet colors on charcoal-black." />
+    <meta property="og:url" content="{{URL}}" />
+    <meta property="og:image" content="{{URL}}images/banner.png" />
+    <meta property="og:image:alt" content="Uling, shown in VS Code" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="uling.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Runs before the page is drawn, so it never flashes the wrong mode.
+      let mode;
+      try {
+        mode = localStorage.getItem("mode");
+      } catch {}
+      mode ??= matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", mode === "dark");
+    </script>
+  </head>
+  <body>
+    <header class="wrap bar">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128 8 231.92 68V188L128 248 24.08 188V68Z" /></svg>
+        Uling
+      </a>
+      <nav>
+        <a href="#colors">Colors</a>
+        <a href="#install">Install</a>
+        <a href="{{REPO}}">GitHub</a>
+        <button id="mode" type="button" aria-label="Switch between dark and light">
+          <svg class="dark-only" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.4-6.4-.7.7M6.3 17.7l-.7.7m12.8 0-.7-.7M6.3 6.3l-.7-.7" />
+          </svg>
+          <svg class="light-only" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Warm, quiet colors on charcoal-black.</h1>
+        <p>A color theme for your editor, notes, terminal and website, in dark and light.</p>
+        <div class="actions">
+          <a class="button primary" href="#install">Install</a>
+          <a class="button" href="{{REPO}}">View on GitHub</a>
+        </div>
+        <div class="shot">
+          <img
+            class="dark-only"
+            src="images/vscode-dark.png"
+            width="2560"
+            height="1520"
+            loading="lazy"
+            alt="VS Code in Uling"
+          />
+          <img
+            class="light-only"
+            src="images/vscode-light.png"
+            width="2560"
+            height="1520"
+            loading="lazy"
+            alt="VS Code in Uling Light"
+          />
+        </div>
+      </section>
+
+      <section id="code">
+        <h2>Color with purpose</h2>
+        <p>Variables stay plain and punctuation steps back, so functions, strings and types stand out.</p>
+        <div class="code">
+          <div class="tabs" role="tablist" aria-label="Language">{{TABS}}</div>
+          <div class="panels">{{PANELS}}</div>
+        </div>
+      </section>
+
+      <section id="colors">
+        <h2>Colors</h2>
+        <p>Drawn from plants, clay and stone. Select one to copy its hex.</p>
+        <div class="swatches">{{ACCENTS}}</div>
+        <div class="swatches">{{NEUTRALS}}</div>
+        <p id="status" class="sr-only" role="status"></p>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <ul class="ports">
+          {{PORTS}}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span><i>Uling</i> is Tagalog for charcoal.</span>
+      <span>Made by <a href="https://andrianllmm.dev">Andrian Maagma</a></span>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
