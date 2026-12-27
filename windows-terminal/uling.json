@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "Uling",
+      "background": "#000000",
+      "foreground": "#e4e1da",
+      "cursorColor": "#e4e1da",
+      "selectionBackground": "#2f3926",
+      "black": "#2b2826",
+      "red": "#e66e68",
+      "green": "#a7c193",
+      "yellow": "#dcc58f",
+      "blue": "#8aaabd",
+      "purple": "#b8a1c3",
+      "cyan": "#83b09e",
+      "white": "#a8a49e",
+      "brightBlack": "#948e86",
+      "brightRed": "#fb817a",
+      "brightGreen": "#bad5a6",
+      "brightYellow": "#efd9a2",
+      "brightBlue": "#9cbdd0",
+      "brightPurple": "#cbb4d7",
+      "brightCyan": "#96c3b1",
+      "brightWhite": "#e4e1da"
+    },
+    {
+      "name": "Uling Light",
+      "background": "#fcfcfa",
+      "foreground": "#1d1a17",
+      "cursorColor": "#1d1a17",
+      "selectionBackground": "#c5d3b8",
+      "black": "#1d1a17",
+      "red": "#ba2b28",
+      "green": "#506a34",
+      "yellow": "#7b6115",
+      "blue": "#3d667e",
+      "purple": "#775079",
+      "cyan": "#25685b",
+      "white": "#5e5a55",
+      "brightBlack": "#68625b",
+      "brightRed": "#a91518",
+      "brightGreen": "#435c26",
+      "brightYellow": "#6c5300",
+      "brightBlue": "#2f586f",
+      "brightPurple": "#69426b",
+      "brightCyan": "#13594d",
+      "brightWhite": "#83807b"
+    }
+  ]
+}
