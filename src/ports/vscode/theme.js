@@ -1,5 +1,6 @@
-import { toHex } from "./color.js";
-import { semantic, tokenColors } from "./syntax.js";
+import { toHex } from "../../color.js";
+import { expand } from "../../keys.js";
+import { semantic, tokenColors } from "../../syntax.js";
 import { workbench } from "./workbench.js";
 
 /** How far `+` moves a color away from the background. */
@@ -33,13 +34,6 @@ const semanticRules = {
   escapeSequence: "special",
   formatSpecifier: "special",
 };
-
-export function expand(keys) {
-  return keys.split(" ").flatMap((key) => {
-    const group = key.match(/^(.*)\{(.*)\}(.*)$/);
-    return group ? group[2].split(",").map((part) => group[1] + part + group[3]) : [key];
-  });
-}
 
 /** Builds a VS Code color theme for `mode`, "dark" or "light". */
 export function createTheme(palette, mode) {

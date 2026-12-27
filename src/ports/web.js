@@ -1,7 +1,7 @@
 // Builds Uling for websites: CSS variables, a Shiki theme that uses them, and Giscus themes.
-import { toHex } from "./color.js";
-import { tokenColors } from "./syntax.js";
-import { expand } from "./vscode.js";
+import { toHex } from "../color.js";
+import { expand } from "../keys.js";
+import { createShikiTheme } from "../shiki.js";
 
 const header = "/* Uling. Generated from palette.json. */";
 const block = (selector, entries) =>
@@ -12,14 +12,6 @@ export function createVariables(palette) {
   const colors = (mode) => Object.entries(palette[mode]).map(([name, color]) => [`--uling-${name}`, toHex(color)]);
   return [header, block(":root", colors("light")), block('.dark,\n[data-theme="dark"]', colors("dark"))].join("\n");
 }
-
-/** A Shiki theme that follows the page's mode, because its colors are the variables above. */
-export const createShikiTheme = ({ roles }) => ({
-  name: "uling",
-  type: "dark",
-  colors: { "editor.background": "var(--uling-bg)", "editor.foreground": "var(--uling-text)" },
-  tokenColors: tokenColors((role) => `var(--uling-${roles.syntax[role]})`),
-});
 
 /** `[color[/opacity%], variables]`, where a color is a palette color or a syntax role. */
 export const giscus = [
@@ -112,3 +104,10 @@ export function createGiscusTheme(palette, mode) {
     ]),
   ].join("\n");
 }
+
+export const files = (palette) => ({
+  "uling.css": createVariables(palette),
+  "shiki.json": JSON.stringify(createShikiTheme(palette), null, 2) + "\n",
+  "giscus-dark.css": createGiscusTheme(palette, "dark"),
+  "giscus-light.css": createGiscusTheme(palette, "light"),
+});

@@ -16,15 +16,15 @@ Then run **Preferences: Color Theme** from the Command Palette and pick **Uling*
 
 ### Obsidian
 
-Copy `manifest.json` and `obsidian/theme.css` to `.obsidian/themes/Uling/` in your vault. Then open **Settings → Appearance** and pick **Uling** under **Themes**. It follows the vault's light or dark mode, and your own accent color still works.
+Copy `manifest.json` and `ports/obsidian/theme.css` to `.obsidian/themes/Uling/` in your vault. Then open **Settings → Appearance** and pick **Uling** under **Themes**. It follows the vault's light or dark mode, and your own accent color still works.
 
 ### Windows Terminal
 
-Copy `windows-terminal/uling.json` to `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Uling\` and restart Windows Terminal. Then open **Settings → Defaults → Appearance** and pick **Uling** or **Uling Light** as the color scheme.
+Copy `ports/windows-terminal/uling.json` to `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\Uling\` and restart Windows Terminal. Then open **Settings → Defaults → Appearance** and pick **Uling** or **Uling Light** as the color scheme.
 
 ### Websites
 
-Copy what you need from `web/`:
+Copy what you need from `ports/web/`:
 
 - `uling.css`: every color as a CSS variable, such as `--uling-sage`. It's light by default, and dark inside `.dark` or `[data-theme="dark"]`.
 - `shiki.json`: a [Shiki](https://shiki.style) theme for code blocks. It uses the variables in `uling.css`, so load both.
@@ -83,19 +83,12 @@ Copy what you need from `web/`:
 ## Structure
 
 - `palette.json`: every color, as OKLCH `[lightness, chroma, hue]`, and the role each one plays.
-- `src/syntax.js`: maps TextMate scopes and semantic tokens to syntax roles.
-- `src/workbench.js`: maps VS Code interface colors to the palette.
-- `src/vscode.js`: builds the VS Code themes.
-- `src/icons.js`: recolors the Material Icon Theme and builds the file icon theme.
-- `src/obsidian.js`: maps Obsidian's CSS variables to the palette and builds the theme.
-- `src/shiki.js`: the Shiki theme used by the preview and the syntax checks.
-- `src/windows-terminal.js`: builds the Windows Terminal color schemes from the VS Code terminal colors.
-- `src/web.js`: builds the CSS variables, Shiki theme and Giscus themes for websites.
-- `src/color.js`: color conversion and contrast.
-- `vscode/`: the VS Code extension. Its `themes` and `icons` folders are generated.
-- `web/`: the generated website files.
-- `windows-terminal/`: the generated Windows Terminal color schemes.
-- `obsidian/`: the generated Obsidian theme. Obsidian needs its `manifest.json` in the root folder.
+- `src/`: turns the palette into themes. `syntax.js` maps code to syntax roles for every port.
+- `src/ports/`: one module per app, mapping its settings to the palette.
+- `ports/`: the themes themselves, ready to install. Everything here is generated, except the VS Code extension's `package.json`, `README.md`, `LICENSE` and `icon.png`.
+- `scripts/`: the build, and a check for each port. `scripts/check/reference/` lists the settings each app supports.
+- `preview/`: the preview page and its code samples.
+- `manifest.json`: for Obsidian, which needs it in the root folder.
 
 ## Development
 
@@ -106,7 +99,13 @@ npm install
 npm run build
 ```
 
-This checks contrast, color separation, and syntax and interface coverage. It then writes the VS Code themes, file icons, Obsidian theme, website files, Windows Terminal schemes and `dist/preview.html`, and updates the color table above. Run `npm run check` for the checks alone, and `npm run format` to format the code.
+This runs every check, then writes the ports, `dist/preview.html` and the color table above.
+
+- `npm run check` runs the checks alone. Add names to run only some, as in `npm run check vscode web`.
+- `node scripts/build.js obsidian` builds a single port without the checks.
+- `npm run format` formats the code.
+
+To add a port, create a module in `src/ports/` that exports `files(palette)`, list it in `src/ports/index.js`, and add a check in `scripts/check/`.
 
 ## License
 

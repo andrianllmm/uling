@@ -1,5 +1,5 @@
 // Builds the Windows Terminal color schemes from the VS Code terminal colors, so both terminals match.
-import { createTheme } from "./vscode.js";
+import { createTheme } from "./vscode/theme.js";
 
 const names = ["black", "red", "green", "yellow", "blue", "purple", "cyan", "white"];
 const vscodeName = (name) => (name === "purple" ? "Magenta" : name[0].toUpperCase() + name.slice(1));
@@ -23,6 +23,8 @@ function createScheme(palette, mode, name) {
 }
 
 /** A Windows Terminal fragment, which adds the schemes without editing the user's settings. */
-export const createFragment = (palette) => ({
+const createFragment = (palette) => ({
   schemes: [createScheme(palette, "dark", "Uling"), createScheme(palette, "light", "Uling Light")],
 });
+
+export const files = (palette) => ({ "uling.json": JSON.stringify(createFragment(palette), null, 2) + "\n" });

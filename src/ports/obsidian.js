@@ -1,6 +1,7 @@
 // Builds the Obsidian theme. It sets Obsidian's own CSS variables, so plugins and snippets built on them follow along.
-import { toHex } from "./color.js";
-import { expand } from "./vscode.js";
+import { readFileSync } from "node:fs";
+import { toHex } from "../color.js";
+import { expand } from "../keys.js";
 
 /** `[value, variables]`. A palette color name becomes that color, anything else is used as is. */
 export const variables = [
@@ -128,3 +129,8 @@ export function createCss(palette, { name, version }) {
     ].join("\n\n") + "\n"
   );
 }
+
+/** Obsidian needs the manifest in the root folder of the repository. */
+export const manifest = JSON.parse(readFileSync(new URL("../../manifest.json", import.meta.url), "utf8"));
+
+export const files = (palette) => ({ "theme.css": createCss(palette, manifest) });

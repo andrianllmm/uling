@@ -1,5 +1,6 @@
 // Recolors the Material Icon Theme with the palette, keeping its shapes and file associations.
-import { fromHex, toHex } from "./color.js";
+import { readFileSync } from "node:fs";
+import { fromHex, toHex } from "../../color.js";
 
 const accents = ["sage", "eucalyptus", "rose", "clay", "ochre", "slate", "mauve"];
 const pattern = /#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi;
@@ -76,7 +77,7 @@ const associations = ["fileExtensions", "fileNames", "languageIds", "folderNames
 const defaults = ["file", "folder", "folderExpanded", "rootFolder", "rootFolderExpanded"];
 
 /** The file icon theme, and the source icon behind each file it needs. */
-export function createIconTheme(manifest) {
+function createIconTheme(manifest) {
   const files = {};
   const definitions = {};
   const define = (mode, name) => {
@@ -100,4 +101,21 @@ export function createIconTheme(manifest) {
   const dark = section("dark");
   const light = section("light", manifest.light);
   return { theme: { hidesExplorerArrows: false, iconDefinitions: definitions, ...dark, light }, files };
+}
+
+const material = new URL("../../../node_modules/material-icon-theme/", import.meta.url);
+const read = (path) => readFileSync(new URL(path, material), "utf8");
+
+/** Every file of the icon theme, by path. */
+export function iconFiles(palette) {
+  const { theme, files } = createIconTheme(JSON.parse(read("dist/material-icons.json")));
+  const icons = Object.entries(files).map(([path, { mode, source }]) => [
+    `icons/${path}`,
+    recolor(read(`icons/${source}`), palette[mode], mode, source.startsWith("folder")),
+  ]);
+  return {
+    "icons/uling-icons.json": JSON.stringify(theme),
+    "icons/LICENSE": read("LICENSE"),
+    ...Object.fromEntries(icons),
+  };
 }

@@ -1,7 +1,7 @@
 dist
 preview
 package-lock.json
-vscode/themes
-vscode/icons
-obsidian
-web
+ports/obsidian
+ports/vscode/icons
+ports/vscode/themes
+ports/web
