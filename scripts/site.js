@@ -22,7 +22,7 @@ const ports = [
     "Dark and light themes, with matching file icons",
     "https://marketplace.visualstudio.com/items?itemName=andrianllmm.uling-theme",
   ],
-  ["Obsidian", "Follows your vault’s mode and accent color", `${repo}#obsidian`],
+  ["Obsidian", "Follows your vault’s mode and accent color", "https://community.obsidian.md/themes/uling"],
   ["Windows Terminal", "Dark and light color schemes", `${repo}#windows-terminal`],
   ["Websites", "CSS variables, and themes for Shiki and Giscus", `${repo}#websites`],
 ];

@@ -28,7 +28,7 @@ Then run **Preferences: Color Theme** from the Command Palette and pick **Uling*
 
 ![A note in Uling](assets/images/obsidian.png)
 
-Copy `manifest.json` and `ports/obsidian/theme.css` to `.obsidian/themes/Uling/` in your vault. Then open **Settings → Appearance** and pick **Uling** under **Themes**. It follows the vault's light or dark mode, and your own accent color still works.
+Install [Uling](https://community.obsidian.md/themes/uling) from the community themes: open **Settings → Appearance**, select **Manage** next to **Themes**, and search for **Uling**. It follows the vault's light or dark mode, and your own accent color still works.
 
 ### Windows Terminal
 
